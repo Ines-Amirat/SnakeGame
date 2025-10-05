@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Snake Game — HTML/CSS/JS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="wrap">
+    <!-- BOARD -->
+    <div class="card board">
+      <h1 class="title">🐍 Snake</h1>
+      <p class="subtitle">Flèches / WASD pour bouger — Espace: pause — Entrée: rejouer</p>
+
+      <canvas id="game" width="600" height="600" aria-label="Plateau du jeu Snake"></canvas>
+
+      <div class="hud">
+        <span class="badge">Score: <span id="score">0</span></span>
+        <span class="badge">Meilleur: <span id="best">0</span></span>
+        <span class="badge">Vitesse: <span id="speedLabel">1x</span></span>
+        <div class="row" style="margin-left:auto">
+          <button id="startBtn" class="btn">▶️ Démarrer</button>
+          <button id="pauseBtn" class="btn secondary">⏸️ Pause</button>
+          <button id="resetBtn" class="btn danger">🔁 Rejouer</button>
+        </div>
+      </div>
+
+      <!-- Overlay (Prêt ? / Game Over) -->
+      <div class="status" id="overlay" hidden>
+        <div class="banner">
+          <h2 id="overlayTitle">Prêt ?</h2>
+          <p id="overlayMsg" class="small">
+            Appuie sur <b>Entrée</b> ou clique sur <b>Démarrer</b>.
+          </p>
+          <div class="row" style="justify-content:center; margin-top:10px">
+            <button id="overlayStart" class="btn">Jouer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDE PANEL -->
+    <div class="card panel" id="side">
+      <h2 class="title">Paramètres</h2>
+      <div class="kv">
+        <div>Mode bordures</div>
+        <div>
+          <select id="wallMode" class="select">
+            <option value="wall">Mur (tu perds)</option>
+            <option value="wrap">Téléportation (boucle)</option>
+          </select>
+        </div>
+      </div>
+      <div class="kv">
+        <div>Niveau de vitesse</div>
+        <div>
+          <select id="speed" class="select">
+            <option value="1">1x (débutant)</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="1.75">1.75x</option>
+            <option value="2">2x (rapide)</option>
+          </select>
+        </div>
+      </div>
+      <div class="kv">
+        <div>Thème</div>
+        <div>
+          <select id="theme" class="select">
+            <option value="dark" selected>Sombre</option>
+            <option value="light">Clair</option>
+            <option value="retro">Rétro</option>
+          </select>
+        </div>
+      </div>
+
+      <h3 class="title" style="margin-top:18px">Commandes</h3>
+      <div class="kv">
+        <div>Déplacement</div>
+        <div class="kbd">↑ ↓ ← →</div>
+      </div>
+      <div class="kv">
+        <div>Pause / Continuer</div>
+        <div class="kbd">Espace</div>
+      </div>
+      <div class="kv">
+        <div>Rejouer</div>
+        <div class="kbd">Entrée</div>
+      </div>
+
+      <!-- Touch -->
+      <div class="touchpad" aria-label="Contrôles tactiles (mobile)">
+        <div></div>
+        <div class="padbtn" data-dir="up">▲</div>
+        <div></div>
+        <div class="padbtn" data-dir="left">◀</div>
+        <div class="padbtn" data-dir="down">▼</div>
+        <div class="padbtn" data-dir="right">▶</div>
+      </div>
+
+      <p class="small" style="margin-top:10px">
+        Astuce : manger une pomme augmente légèrement la vitesse.
+      </p>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+
+</html>
